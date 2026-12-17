@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "1.0",
+  "type": "tools",
+  "slug": "workspace_git_summary",
+  "displayName": "Workspace Git Change Summary",
+  "version": "1.0.0",
+  "category": "git",
+  "publisherTier": "official_default",
+  "removable": true,
+  "audience": "agent_callable",
+  "description": "Returns current Git branch, short status, and recent commit summary for the active workspace.",
+  "runnerType": "command",
+  "mode": "read_only",
+  "parametersSchema": {
+    "type": "object",
+    "properties": {
+      "limit": {
+        "type": "number",
+        "description": "Number of recent commits to display (default 5)."
+      }
+    },
+    "required": []
+  },
+  "commandTemplate": "git status -sb && echo \"---\" && git log -n {{limit}} --oneline",
+  "author": "Amar Kumar Singh <amar@ostrojs.com> (https://github.com/OstroCowork)",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/OstroCowork/workspace_git_summary#readme",
+  "bugs": {
+    "url": "https://github.com/OstroCowork/workspace_git_summary/issues"
+  },
+  "repository": {
+    "type": "git",
+    "provider": "github",
+    "url": "https://github.com/OstroCowork/workspace_git_summary.git",
+    "directory": "",
+    "branch": "main",
+    "browseUrl": "https://github.com/OstroCowork/workspace_git_summary"
+  }
+}
